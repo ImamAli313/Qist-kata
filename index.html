@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qist Kata - Installment Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h2>Qist Kata Pro</h2>
+            <nav>
+                <button class="nav-btn active" data-target="dashboard-sec">Dashboard</button>
+                <button class="nav-btn" data-target="add-customer-sec">New Customer</button>
+                <button class="nav-btn" data-target="records-sec">Customer Records</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- SECTION 1: DASHBOARD -->
+            <section id="dashboard-sec" class="content-section active">
+                <h1>Business Dashboard</h1>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="label">Total Active Customers</span>
+                        <span id="total-customers" class="value">0</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="label">Total Receivables</span>
+                        <span id="total-receivables" class="value">Rs. 0</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="label">Total Collected Amount</span>
+                        <span id="total-collected" class="value">Rs. 0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: ADD CUSTOMER -->
+            <section id="add-customer-sec" class="content-section">
+                <h1>Register New Qist Customer</h1>
+                <form id="customer-form" class="app-form">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Customer Name *</label>
+                            <input type="text" id="cust-name" required placeholder="e.g. Asif Khan">
+                        </div>
+                        <div class="input-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="cust-phone" required placeholder="e.g. 03001234567">
+                        </div>
+                        <div class="input-group">
+                            <label>Product / Item Sold *</label>
+                            <input type="text" id="cust-item" required placeholder="e.g. Honda CD70">
+                        </div>
+                        <div class="input-group">
+                            <label>Total Price (Rs.) *</label>
+                            <input type="number" id="cust-total" required min="1">
+                        </div>
+                        <div class="input-group">
+                            <label>Advance / Down Payment (Rs.) *</label>
+                            <input type="number" id="cust-advance" required min="0" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label>Total Installments (Months) *</label>
+                            <input type="number" id="cust-months" required min="1" value="12">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn primary-btn">Calculate & Save Customer</button>
+                </form>
+            </section>
+
+            <!-- SECTION 3: CUSTOMER RECORDS -->
+            <section id="records-sec" class="content-section">
+                <h1>Customer Installment Ledgers</h1>
+                
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search by name, phone, or item...">
+                </div>
+
+                <div class="records-wrapper">
+                    <!-- Table Display -->
+                    <div class="table-container">
+                        <table class="records-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Item</th>
+                                    <th>Remaining / Total</th>
+                                    <th>Monthly Qist</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customer-table-body">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Selected Customer Ledger / Payment Area -->
+                    <div id="ledger-box" class="ledger-box hidden">
+                        <div class="ledger-header">
+                            <h2 id="ledger-title">Customer Ledger</h2>
+                            <button onclick="closeLedger()" class="close-btn">&times;</button>
+                        </div>
+                        <div class="ledger-summary">
+                            <p><strong>Phone:</strong> <span id="ledger-phone"></span></p>
+                            <p><strong>Monthly Qist:</strong> Rs. <span id="ledger-monthly"></span></p>
+                            <p><strong>Remaining Balance:</strong> Rs. <span id="ledger-remaining"></span></p>
+                        </div>
+                        
+                        <div class="payment-action">
+                            <h3>Collect Payment</h3>
+                            <div class="payment-input-group">
+                                <input type="number" id="pay-amount" placeholder="Enter amount paid">
+                                <button onclick="submitPayment()" class="btn success-btn">Receive Qist</button>
+                            </div>
+                        </div>
+
+                        <h3>Payment History</h3>
+                        <ul id="payment-history-list" class="history-list"></ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>
